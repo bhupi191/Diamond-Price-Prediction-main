@@ -1,0 +1,155 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Background */
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e293b, #0f172a);
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
+}
+
+/* Animated gradient */
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Main Card */
+.result-card {
+    display: flex;
+    width: 950px;
+    max-width: 95%;
+    border-radius: 24px;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    background: rgba(30, 41, 59, 0.75);
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.result-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 40px 80px rgba(0,0,0,0.8);
+}
+
+/* Left Image Section */
+.image-section {
+    flex: 1;
+    background: linear-gradient(145deg, #111827, #1f2937);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px;
+}
+
+.diamond-img {
+    width: 400px;
+    border-radius: 12px;
+    transition: transform 0.6s ease;
+    animation: float 4s ease-in-out infinite;
+}
+
+.diamond-img:hover {
+    transform: scale(1.05) rotate(2deg);
+}
+
+/* Floating animation */
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+}
+
+/* Right Info Section */
+.info-section {
+    flex: 1;
+    padding: 60px;
+    color: white;
+}
+
+.info-section h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.description {
+    font-size: 15px;
+    color: #cbd5e1;
+    margin-bottom: 35px;
+    line-height: 1.7;
+}
+
+/* Price Box */
+.price-box {
+    background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    padding: 25px;
+    border-radius: 16px;
+    margin-bottom: 35px;
+    box-shadow: 0 15px 30px rgba(14,165,233,0.4);
+    transition: 0.4s ease;
+}
+
+.price-box:hover {
+    transform: scale(1.03);
+    box-shadow: 0 20px 40px rgba(14,165,233,0.6);
+}
+
+.price-box p {
+    font-size: 14px;
+    margin-bottom: 10px;
+    opacity: 0.9;
+}
+
+.price-box h1 {
+    font-size: 40px;
+    font-weight: 700;
+}
+
+/* Button */
+.btn {
+    display: inline-block;
+    padding: 14px 30px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(99,102,241,0.4);
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 30px rgba(99,102,241,0.6);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .result-card {
+        flex-direction: column;
+    }
+
+    .image-section {
+        padding: 30px;
+    }
+
+    .info-section {
+        padding: 35px;
+    }
+
+    .diamond-img {
+        width: 220px;
+    }
+}

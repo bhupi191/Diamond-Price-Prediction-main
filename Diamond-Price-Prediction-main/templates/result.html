@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='Result.css') }}">
+</head>
+<body>
+    <div class="result-wrapper">
+
+    <div class="result-card">
+
+        <!-- LEFT IMAGE -->
+        <div class="image-section">
+            <img src="https://images.unsplash.com/photo-1599707367072-cd6ada2bc375?w=600&auto=format&fit=crop&q=60"
+                 alt="Diamond"
+                 class="diamond-img">
+        </div>
+
+        <!-- RIGHT INFO -->
+        <div class="info-section">
+
+            <h2>Diamond Color {{ color }}</h2>
+
+            <p class="description">
+                {% if color == "D" %}
+                    Highest color grade. Completely colorless and rare.
+                {% elif color == "E" %}
+                    Very minimal color. Nearly colorless.
+                {% elif color == "F" %}
+                    Slight trace color but still elegant.
+                {% else %}
+                    Beautiful diamond with noticeable warmth.
+                {% endif %}
+            </p>
+
+            <div class="price-box">
+                <p>Predicted Price</p>
+                <h1>${{ prediction }}</h1>
+            </div>
+
+            <a href="/" class="btn">Predict Again</a>
+
+        </div>
+
+    </div>
+
+</div>
+</body>
+</html>
+<body>
